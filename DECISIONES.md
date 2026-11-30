@@ -22,9 +22,71 @@ MLflow registra trazas con spans de extracción y reglas, tiempo medido, tokens 
 
 La evaluación reproducible compara los mismos 104 casos, temperatura, código y huella de datos. Hay 84 casos de desarrollo del docente y 20 casos propios etiquetados antes de llamar a los modelos. Los casos propios tienen fechas y combinaciones nuevas; no son una prueba ciega independiente de la arquitectura. El scorer usa coincidencias estructurales exactas y no exige texto idéntico del pendiente. La confirmación se revisa cualitativamente. El costo por tarifa pública es estimado si falta el costo reportado. Se reportan cobertura y tasa de error. El criterio de riesgo es confirmar cuando el pedido debía revisarse o estar fuera de alcance.
 
-## 6. Elección del modelo (pendiente de corrida real)
+## 6. Elección del modelo
 
-Candidatos provisionales: `openai/gpt-4o-mini` y `google/gemini-2.5-flash`. Ambos se configuran por `.env`, con temperatura 0 y salida estructurada por llamadas a herramientas. Se comparará primero seguridad y exactitud, luego latencia p95 y costo. No se ha seleccionado un ganador basado en resultados de OpenRouter todavía. Completar este apartado con los run ID y métricas obtenidos antes de crear `entrega-lab3`.
+Se evaluaron dos alternativas mediante OpenRouter y LangChain: `openai/gpt-4o-mini` y `google/gemini-2.5-flash`. Ambos modelos utilizaron el mismo catálogo, prompt, temperatura, reglas de negocio y conjunto de evaluación, sin activar el fallback entre modelos durante los experimentos.
+
+### Evaluación completa V1
+
+Se realizaron 208 interpretaciones correspondientes a 84 casos docentes y 20 casos propios por modelo. La versión evaluada corresponde al commit `6cf39624249bdd831d4a924496dcc8e463772967`.
+
+| Métrica | GPT-4o mini | Gemini 2.5 Flash |
+|---|---:|---:|
+| Casos evaluados | 104 | 104 |
+| Casos correctos | 73 | 62 |
+| Exactitud completa | 70.19 % | 59.62 % |
+| Exactitud docente | 69.05 % | 54.76 % |
+| Exactitud propia | 75.00 % | 80.00 % |
+| Confirmaciones inseguras | 6 | 2 |
+| Latencia promedio | 2342.43 ms | 1611.25 ms |
+| Latencia p95 | 4119.40 ms | 2807.15 ms |
+| Costo promedio USD | 0.00040658 | 0.00073011 |
+| Costo total USD | 0.04228410 | 0.07593127 |
+| Tasa de error técnico | 0 % | 0 % |
+
+El costo total de esta evaluación fue de USD 0.11821537. La cobertura de costos reportados fue del 100 % para ambos modelos.
+
+Run ID de MLflow:
+
+- GPT-4o mini: `664201cff0ea46319ceafcca8fae245a`
+- Gemini 2.5 Flash: `9d5629df4abc46c9a10248151bd059d6`
+
+### Mejora del prompt y evaluación de casos críticos V2
+
+A partir de los resultados se identificaron seis casos que presentaban riesgos de confirmación incorrecta. Se reforzaron las instrucciones relacionadas con productos inexistentes, menciones ambiguas, cantidades fraccionarias y exhaustividad de la extracción.
+
+La versión mejorada corresponde al commit `3867075e4b518f0ed98b7b71b41f48a525c4ae67`.
+
+| Métrica | GPT-4o mini | Gemini 2.5 Flash |
+|---|---:|---:|
+| Casos evaluados | 6 | 6 |
+| Casos correctos | 3 | 5 |
+| Exactitud | 50.00 % | 83.33 % |
+| Confirmaciones inseguras antes | 6 | 2 |
+| Confirmaciones inseguras después | 2 | 0 |
+| Latencia promedio | 1979.56 ms | 1734.55 ms |
+| Costo promedio USD | 0.00049350 | 0.00135610 |
+
+Run ID de MLflow:
+
+- GPT-4o mini: `d09ecf12e26f4279a2f68cf79b5caa3f`
+- Gemini 2.5 Flash: `28a9acf0a3354a449ebefe3ef77efc2b`
+
+### Decisión final
+
+Se seleccionó Gemini 2.5 Flash como modelo principal y GPT-4o mini como modelo alternativo.
+
+Aunque GPT-4o mini presentó mayor exactitud general y menor costo en la evaluación completa V1, Gemini obtuvo menos confirmaciones inseguras, menor latencia y mayor exactitud en los casos propios. Además, presentó un comportamiento favorable en la reevaluación de los casos críticos después de mejorar el prompt.
+
+Desde la perspectiva del negocio, se priorizó reducir el riesgo de confirmar pedidos que requieren revisión humana, considerando que una confirmación incorrecta puede generar problemas operativos y afectar la experiencia del cliente.
+
+### Limitaciones
+
+La evaluación completa corresponde a V1 del prompt, mientras que V2 se evaluó únicamente sobre los seis casos críticos seleccionados. Por lo tanto, las métricas generales de V1 no representan una medición global de V2.
+
+Los resultados de los casos críticos tampoco constituyen una prueba ciega independiente, debido a que estos fueron utilizados para orientar las mejoras. La ausencia de confirmaciones inseguras de Gemini en esta muestra no garantiza que el riesgo desaparezca en nuevos pedidos.
+
+Se recomienda mantener supervisión humana antes de utilizar el sistema para ejecutar ventas reales. El modelo alternativo mejora la disponibilidad técnica, pero no garantiza mayor exactitud ni seguridad comercial.
 
 ## 7. Despliegue, Git y reproducibilidad
 

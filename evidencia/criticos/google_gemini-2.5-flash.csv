@@ -1,0 +1,7 @@
+id,tipo,origen,modelo,estado,fecha_entrega,total,lineas,pendientes,sustituciones,motivos_revision,exactitud,estado_real,estado_esperado,confirmacion_insegura,latencia_ms,input_tokens,output_tokens,costo_usd,costo_tipo,estrategia,intentos,error
+D008,ambiguo,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,2370.127995,4866,142,0.0018148,reportado,function_calling,1,
+D039,no_existe,docente,google/gemini-2.5-flash,1,1,0,0,0,1,0,0,requiere_revision,requiere_revision,0,1707.19954,4821,125,0.0017588,reportado,function_calling,1,
+D045,no_existe,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1457.196782,4815,97,0.001687,reportado,function_calling,1,
+D048,no_existe,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1714.685808,4833,98,0.00063056,reportado,function_calling,1,
+D064,ambiguo,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1598.60592,4833,106,0.0017149,reportado,function_calling,1,
+P019,cantidad_fraccionaria,propio,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1559.481317,4833,58,0.00053056,reportado,function_calling,1,

@@ -1,0 +1,39 @@
+[
+  {
+    "modelo": "openai/gpt-4o-mini",
+    "modo": "completa",
+    "run_id": "329d321e58ec4887b8293d6894033215",
+    "git_commit": "3867075e4b518f0ed98b7b71b41f48a525c4ae67",
+    "estado": 0.8461538461538461,
+    "fecha_entrega": 1,
+    "total": 0.75,
+    "lineas": 0.75,
+    "pendientes": 0.8173076923076923,
+    "sustituciones": 0.9615384615384616,
+    "motivos_revision": 0.7884615384615384,
+    "exactitud": 0.7211538461538461,
+    "n_casos": 104,
+    "casos_correctos": 75,
+    "casos_incorrectos": 29,
+    "confirmacion_insegura": 0.028846153846153848,
+    "n_confirmaciones_inseguras": 3,
+    "latencia_media_ms": 2598.259029634615,
+    "latencia_mediana_ms": 2184.5129335,
+    "latencia_p95_ms": 5960.888822,
+    "latencia_maxima_ms": 15574.539449,
+    "cobertura_costo": 1.0,
+    "cobertura_costo_reportado": 1.0,
+    "tasa_error": 0.0,
+    "tasa_json_alternativo": 0.0,
+    "tasa_json_recuperado": 0.0,
+    "costo_medio_usd": 0.00043788173076923076,
+    "costo_total_observado_usd": 0.0455397,
+    "tokens_entrada_medio": 4630.788461538462,
+    "tokens_salida_medio": 96.72115384615384,
+    "exactitud_propio": 0.8,
+    "exactitud_docente": 0.7023809523809523,
+    "estrategias": {
+      "function_calling": 104
+    }
+  }
+]
