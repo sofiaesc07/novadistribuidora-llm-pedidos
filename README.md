@@ -22,17 +22,40 @@ El LLM extrae intención, referencias, cantidades y operaciones. Las decisiones 
 
 ## Resultados del laboratorio
 
-El asistente utiliza Gemini 2.5 Flash como modelo principal y GPT-4o mini como modelo alternativo. La selección se realizó mediante experimentos registrados en MLflow.
+El asistente utiliza Gemini 2.5 Flash como modelo principal y GPT-4o mini como modelo alternativo. La selección se fundamenta en experimentos registrados en MLflow.
 
 - 34 pruebas automatizadas aprobadas.
 - 84 casos docentes y 20 casos propios verificados.
-- 208 interpretaciones reales en la evaluación completa.
-- Dos evaluaciones piloto.
-- Evaluación adicional de seis casos críticos por modelo.
-- Validación de salidas estructuradas con Pydantic.
+- 416 casos evaluados entre las dos evaluaciones completas.
+- 12 casos evaluados en experimentos piloto.
+- 12 casos evaluados en la reevaluación dirigida de casos críticos.
+- Validación estructurada mediante Pydantic.
 - Recuperación de respuestas JSON inválidas.
 - Fallback automático entre modelos.
-- Validación determinista de productos, cantidades y reglas comerciales.
+- Validación determinista de reglas comerciales.
+
+### Resultados experimentales
+
+| Métrica | GPT V1 | GPT V2 | Gemini V1 | Gemini V2 |
+|---|---:|---:|---:|---:|
+| Exactitud completa | 70.19 % | 72.12 % | 59.62 % | 52.88 % |
+| Exactitud propia | 75 % | 80 % | 80 % | 90 % |
+| Confirmaciones inseguras | 6 | 3 | 2 | 0 |
+| Latencia promedio | 2.342 s | 2.598 s | 1.611 s | 2.097 s |
+| Costo promedio USD | 0.000407 | 0.000438 | 0.000730 | 0.000823 |
+
+Se seleccionó Gemini 2.5 Flash como modelo principal, priorizando la reducción del riesgo comercial y la latencia. GPT-4o mini se mantiene como modelo alternativo por su menor costo y mayor exactitud general.
+
+Las evaluaciones permitieron identificar oportunidades de mejora en el catálogo y las instrucciones de extracción. Los resultados corresponden a un proceso iterativo de desarrollo y no constituyen una validación independiente de producción.
+
+Los detalles experimentales y las limitaciones se encuentran en `DECISIONES.md`.
+
+### Evidencias
+
+- `evidencia/piloto/`: piloto posterior a la corrección del catálogo.
+- `evidencia/completa_v1/`: evaluación completa del prompt inicial.
+- `evidencia/criticos/`: evaluación dirigida del prompt mejorado.
+- `evidencia/completa/`: evaluación completa del prompt mejorado V2.
 
 ### Resultados experimentales
 

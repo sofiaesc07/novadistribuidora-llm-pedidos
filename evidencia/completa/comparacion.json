@@ -35,5 +35,43 @@
     "estrategias": {
       "function_calling": 104
     }
+  },
+  {
+    "modelo": "google/gemini-2.5-flash",
+    "modo": "completa",
+    "run_id": "d762a8485522480f805ab84d0b1bde3d",
+    "git_commit": "3867075e4b518f0ed98b7b71b41f48a525c4ae67",
+    "estado": 0.6538461538461539,
+    "fecha_entrega": 0.9903846153846154,
+    "total": 0.5384615384615384,
+    "lineas": 0.5384615384615384,
+    "pendientes": 0.5288461538461539,
+    "sustituciones": 0.9903846153846154,
+    "motivos_revision": 0.5288461538461539,
+    "exactitud": 0.5288461538461539,
+    "n_casos": 104,
+    "casos_correctos": 55,
+    "casos_incorrectos": 49,
+    "confirmacion_insegura": 0,
+    "n_confirmaciones_inseguras": 0,
+    "latencia_media_ms": 2097.116396423077,
+    "latencia_mediana_ms": 1732.5945445,
+    "latencia_p95_ms": 3776.646448,
+    "latencia_maxima_ms": 17037.445179,
+    "cobertura_costo": 0.9903846153846154,
+    "cobertura_costo_reportado": 0.9903846153846154,
+    "tasa_error": 0.009615384615384616,
+    "tasa_json_alternativo": 0.0,
+    "tasa_json_recuperado": 0.0,
+    "costo_medio_usd": 0.000822534854368932,
+    "costo_total_observado_usd": 0.08472109,
+    "tokens_entrada_medio": 4842.8932038834955,
+    "tokens_salida_medio": 103.37864077669903,
+    "exactitud_propio": 0.9,
+    "exactitud_docente": 0.44047619047619047,
+    "estrategias": {
+      "function_calling": 103,
+      "no_disponible": 1
+    }
   }
 ]

@@ -72,6 +72,36 @@ Run ID de MLflow:
 - GPT-4o mini: `d09ecf12e26f4279a2f68cf79b5caa3f`
 - Gemini 2.5 Flash: `28a9acf0a3354a449ebefe3ef77efc2b`
 
+### Evaluación completa V2
+
+Posteriormente se realizó una segunda evaluación completa con el prompt mejorado, correspondiente al commit `3867075e4b518f0ed98b7b71b41f48a525c4ae67`. Se utilizaron nuevamente los 84 casos docentes y los 20 casos propios para cada modelo.
+
+| Métrica | GPT-4o mini | Gemini 2.5 Flash |
+|---|---:|---:|
+| Casos evaluados | 104 | 104 |
+| Casos correctos | 75 | 55 |
+| Exactitud completa | 72.12 % | 52.88 % |
+| Exactitud docente | 70.24 % | 44.05 % |
+| Exactitud propia | 80.00 % | 90.00 % |
+| Confirmaciones inseguras | 3 | 0 |
+| Latencia promedio | 2598.26 ms | 2097.12 ms |
+| Latencia p95 | 5960.89 ms | 3776.65 ms |
+| Costo promedio USD | 0.00043788 | 0.00082253 |
+| Costo total observado USD | 0.04553970 | 0.08472109 |
+| Cobertura de costos | 100 % | 99.04 % |
+| Tasa de error técnico | 0 % | 0.96 % |
+
+El costo total observado de esta evaluación fue de USD 0.13026079.
+
+Run ID de MLflow:
+
+- GPT-4o mini: `329d321e58ec4887b8293d6894033215`
+- Gemini 2.5 Flash: `d762a8485522480f805ab84d0b1bde3d`
+
+Los resultados muestran que GPT-4o mini incrementó su exactitud general y redujo sus confirmaciones inseguras de seis a tres. Gemini redujo sus confirmaciones inseguras de dos a cero, aunque presentó una disminución de exactitud general y un error técnico durante la evaluación.
+
+Se mantiene Gemini como modelo principal debido a la prioridad asignada a la seguridad comercial y la latencia. GPT-4o mini permanece como modelo alternativo por su menor costo y mayor exactitud general observada.
+
 ### Decisión final
 
 Se seleccionó Gemini 2.5 Flash como modelo principal y GPT-4o mini como modelo alternativo.
@@ -79,14 +109,15 @@ Se seleccionó Gemini 2.5 Flash como modelo principal y GPT-4o mini como modelo 
 Aunque GPT-4o mini presentó mayor exactitud general y menor costo en la evaluación completa V1, Gemini obtuvo menos confirmaciones inseguras, menor latencia y mayor exactitud en los casos propios. Además, presentó un comportamiento favorable en la reevaluación de los casos críticos después de mejorar el prompt.
 
 Desde la perspectiva del negocio, se priorizó reducir el riesgo de confirmar pedidos que requieren revisión humana, considerando que una confirmación incorrecta puede generar problemas operativos y afectar la experiencia del cliente.
-
 ### Limitaciones
 
-La evaluación completa corresponde a V1 del prompt, mientras que V2 se evaluó únicamente sobre los seis casos críticos seleccionados. Por lo tanto, las métricas generales de V1 no representan una medición global de V2.
+Las evaluaciones V1 y V2 utilizaron el mismo conjunto de casos. Debido a que los resultados de V1 fueron utilizados para orientar las mejoras del prompt, V2 no constituye una prueba ciega independiente.
 
-Los resultados de los casos críticos tampoco constituyen una prueba ciega independiente, debido a que estos fueron utilizados para orientar las mejoras. La ausencia de confirmaciones inseguras de Gemini en esta muestra no garantiza que el riesgo desaparezca en nuevos pedidos.
+La ausencia de confirmaciones inseguras de Gemini en V2 corresponde únicamente a la muestra evaluada y no garantiza la ausencia de errores comerciales en producción. La métrica de confirmación insegura mide específicamente los casos confirmados cuando la referencia esperaba otro estado.
 
-Se recomienda mantener supervisión humana antes de utilizar el sistema para ejecutar ventas reales. El modelo alternativo mejora la disponibilidad técnica, pero no garantiza mayor exactitud ni seguridad comercial.
+Gemini presentó una menor exactitud general después de modificar el prompt, lo que refleja un compromiso entre exactitud y seguridad comercial. También presentó un error técnico cuyo costo no estuvo disponible.
+
+Se recomienda mantener supervisión humana, ampliar el conjunto de evaluación con casos independientes y monitorear continuamente el comportamiento del sistema antes de su implementación comercial.
 
 ## 7. Despliegue, Git y reproducibilidad
 
