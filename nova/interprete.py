@@ -203,3 +203,171 @@ class Interprete:
                 'Salida estructurada invalida en ambas estrategias',
                 stats
             ) from exc
+
+class InterpreteResiliente:
+    """Coordina el modelo principal y el modelo alternativo."""
+
+    def __init__(self, modelo=None, modelo_alt=None):
+        self.modelo = modelo or os.environ['OPENROUTER_MODEL']
+
+        self.modelo_alt = (
+            modelo_alt
+            if modelo_alt is not None
+            else os.getenv('OPENROUTER_MODEL_ALT')
+        )
+
+        self.principal = Interprete(self.modelo)
+
+    @staticmethod
+    def combinar_stats(primero, segundo):
+        resultado = dict(segundo)
+
+        # No reportar consumos parciales como si fueran totales.
+        for campo in (
+            'input_tokens',
+            'output_tokens',
+            'cost_usd'
+        ):
+            a = primero.get(campo)
+            b = segundo.get(campo)
+
+            resultado[campo] = (
+                a + b
+                if a is not None and b is not None
+                else None
+            )
+
+        resultado['intentos'] = (
+            primero.get('intentos', 1)
+            + segundo.get('intentos', 1)
+        )
+
+        return resultado
+
+    def __call__(self, solicitud, catalogo):
+        import logging
+        import time
+
+        logger = logging.getLogger(__name__)
+        inicio = time.perf_counter()
+
+        try:
+            intent, stats = self.principal(
+                solicitud, catalogo
+            )
+
+            stats.update({
+                'modelo_principal': self.modelo,
+                'fallback_usado': False,
+                'modelos_intentados': [self.modelo],
+                'latencia_llm_ms': (
+                    time.perf_counter() - inicio
+                ) * 1000
+            })
+
+            return intent, stats
+
+        except Exception as exc:
+            stats_principal = dict(
+                getattr(exc, 'stats', {})
+            )
+
+            stats_principal.update({
+                'modelo_principal': self.modelo,
+                'fallback_usado': False,
+                'error_principal': type(exc).__name__,
+                'modelos_intentados': [self.modelo]
+            })
+
+            logger.warning(
+                'Fallo del modelo principal %s: %s',
+                self.modelo,
+                type(exc).__name__
+            )
+
+            if (
+                not self.modelo_alt
+                or self.modelo_alt == self.modelo
+            ):
+                raise ErrorInterpretacion(
+                    'Modelo alternativo no configurado',
+                    stats_principal
+                ) from exc
+
+        # Segundo modelo: se inicializa solo cuando es necesario.
+        try:
+            alternativo = Interprete(self.modelo_alt)
+
+            intent, stats_alt = alternativo(
+                solicitud, catalogo
+            )
+
+            stats = self.combinar_stats(
+                stats_principal,
+                stats_alt
+            )
+
+            stats.update({
+                'modelo_principal': self.modelo,
+                'modelo_alternativo': self.modelo_alt,
+                'modelo': self.modelo_alt,
+                'fallback_usado': True,
+                'error_principal': (
+                    stats_principal['error_principal']
+                ),
+                'modelos_intentados': [
+                    self.modelo,
+                    self.modelo_alt
+                ],
+                'consumo_principal': {
+                    k: stats_principal.get(k)
+                    for k in (
+                        'input_tokens',
+                        'output_tokens',
+                        'cost_usd'
+                    )
+                },
+                'latencia_llm_ms': (
+                    time.perf_counter() - inicio
+                ) * 1000
+            })
+
+            logger.info(
+                'Fallback exitoso con %s',
+                self.modelo_alt
+            )
+
+            return intent, stats
+
+        except Exception as exc:
+            stats_alt = dict(
+                getattr(exc, 'stats', {})
+            )
+
+            stats = self.combinar_stats(
+                stats_principal,
+                stats_alt
+            )
+
+            stats.update({
+                'modelo': self.modelo_alt,
+                'modelo_principal': self.modelo,
+                'modelo_alternativo': self.modelo_alt,
+                'fallback_usado': True,
+                'error_principal': (
+                    stats_principal['error_principal']
+                ),
+                'error_alternativo': type(exc).__name__,
+                'modelos_intentados': [
+                    self.modelo,
+                    self.modelo_alt
+                ],
+                'latencia_llm_ms': (
+                    time.perf_counter() - inicio
+                ) * 1000
+            })
+
+            raise ErrorInterpretacion(
+                'Ambos modelos fallaron',
+                stats
+            ) from exc

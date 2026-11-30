@@ -5,7 +5,7 @@ from fastapi.exception_handlers import request_validation_exception_handler
 from dotenv import load_dotenv
 import os, logging, time
 from .catalogo import Catalogo
-from .interprete import Interprete
+from .interprete import InterpreteResiliente
 from .pedidos import procesar
 from .esquemas import Solicitud, Respuesta
 from .observabilidad import disponible, registrar, registrar_http_error
@@ -17,7 +17,7 @@ def create_app(catalogo=None, interprete=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.cat=catalogo if catalogo is not None else Catalogo.load(os.getenv('DATA_DIR','datos'))
-        app.state.interprete=interprete if interprete is not None else Interprete()
+        app.state.interprete=interprete if interprete is not None else InterpreteResiliente()        
         yield
     app=FastAPI(title='NovaDistribuidora',version='1.0.0',lifespan=lifespan)
     def registrar_rechazo(status, ruta):
