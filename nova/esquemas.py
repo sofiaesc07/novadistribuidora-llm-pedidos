@@ -22,11 +22,67 @@ class Solicitud(BaseModel):
 
 class Accion(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    operacion: Literal['agregar','corregir','quitar','habitual']
-    texto: str = Field(description='Nombre del producto como aparece en el mensaje, sin cantidad ni unidad; vacío para habitual')
-    opciones: list[str] = Field(description='SKU candidatos del catálogo; vacío si no existe o habitual')
-    cantidad: float | None = Field(description='Cantidad expresada, null si omitida')
-    unidad: Literal['venta','suelta','docena','desconocida']
+
+    operacion: Literal[
+        'agregar', 'corregir', 'quitar', 'habitual'
+    ]
+
+    texto: str = Field(
+        description='Nombre del producto mencionado en el mensaje'
+    )
+
+    opciones: list[str] = Field(
+        description='SKU candidatos del catalogo'
+    )
+
+    cantidad: float | None = Field(
+        description='Cantidad expresada, null si omitida'
+    )
+
+    unidad: Literal[
+        'venta', 'suelta', 'docena', 'desconocida'
+    ] = Field(
+        description=(
+            'venta: cajas, fardos, displays o empaques; '
+            'suelta: botellas, latas, bolsas o piezas individuales; '
+            'docena: grupos de doce; '
+            'desconocida: unidad no identificada'
+        )
+    )
+
+    @field_validator('unidad', mode='before')
+    @classmethod
+    def normalizar_unidad(cls, valor):
+        if not isinstance(valor, str):
+            return valor
+
+        valor = valor.strip().lower()
+
+        equivalencias = {
+            'caja': 'venta',
+            'cajas': 'venta',
+            'fardo': 'venta',
+            'fardos': 'venta',
+            'display': 'venta',
+            'displays': 'venta',
+            'empaque': 'venta',
+            'empaques': 'venta',
+            'quintal': 'venta',
+            'quintales': 'venta',
+            'botella': 'suelta',
+            'botellas': 'suelta',
+            'lata': 'suelta',
+            'latas': 'suelta',
+            'bolsa': 'suelta',
+            'bolsas': 'suelta',
+            'sobre': 'suelta',
+            'sobres': 'suelta',
+            'pieza': 'suelta',
+            'piezas': 'suelta',
+            'docenas': 'docena'
+        }
+
+        return equivalencias.get(valor, valor)
 
 class Interpretacion(BaseModel):
     model_config = ConfigDict(extra='forbid')
