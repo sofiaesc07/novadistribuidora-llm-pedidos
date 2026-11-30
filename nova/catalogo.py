@@ -95,7 +95,7 @@ class Catalogo:
                 coincidencias.append((alias, set(skus)))
 
         if not coincidencias:
-            return self.resolver(texto, [])
+            return self.resolver(texto, sorted(candidatos))
 
         # Priorizar menciones específicas sobre nombres genéricos.
         longitud_maxima = max(
