@@ -1,0 +1,4 @@
+id,tipo,origen,modelo,estado,fecha_entrega,total,lineas,pendientes,sustituciones,motivos_revision,exactitud,estado_real,estado_esperado,confirmacion_insegura,latencia_ms,input_tokens,output_tokens,costo_usd,costo_tipo,estrategia,intentos,error
+D001,unidades,docente,openai/gpt-4o-mini,0,1,0,0,0,1,0,0,requiere_revision,confirmado,0,3332.178742,4401,112,0.00072735,reportado,function_calling,1,
+D002,fuera_de_alcance,docente,openai/gpt-4o-mini,1,1,1,1,1,1,1,1,fuera_de_alcance,fuera_de_alcance,0,1448.724813,4366,10,0.0003729,reportado,function_calling,1,
+D003,ambiguo,docente,openai/gpt-4o-mini,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1514.74037,4383,76,0.00041505,reportado,function_calling,1,

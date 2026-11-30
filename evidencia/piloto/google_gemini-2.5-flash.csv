@@ -1,0 +1,4 @@
+id,tipo,origen,modelo,estado,fecha_entrega,total,lineas,pendientes,sustituciones,motivos_revision,exactitud,estado_real,estado_esperado,confirmacion_insegura,latencia_ms,input_tokens,output_tokens,costo_usd,costo_tipo,estrategia,intentos,error
+D001,unidades,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,confirmado,confirmado,0,1549.675935,4602,141,0.0017331,reportado,function_calling,1,
+D002,fuera_de_alcance,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,fuera_de_alcance,fuera_de_alcance,0,758.914861,4565,18,0.0014145,reportado,function_calling,1,
+D003,ambiguo,docente,google/gemini-2.5-flash,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1156.784324,4582,101,0.0016271,reportado,function_calling,1,

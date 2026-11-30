@@ -20,6 +20,36 @@ flowchart TD
 
 El LLM extrae intención, referencias, cantidades y operaciones. Las decisiones de negocio son código determinista. El servicio no envía WhatsApp, no descuenta inventario ni modifica saldos.
 
+## Resultados del laboratorio
+
+El asistente utiliza Gemini 2.5 Flash como modelo principal y GPT-4o mini como modelo alternativo. La selección se realizó mediante experimentos registrados en MLflow.
+
+- 34 pruebas automatizadas aprobadas.
+- 84 casos docentes y 20 casos propios verificados.
+- 208 interpretaciones reales en la evaluación completa.
+- Dos evaluaciones piloto.
+- Evaluación adicional de seis casos críticos por modelo.
+- Validación de salidas estructuradas con Pydantic.
+- Recuperación de respuestas JSON inválidas.
+- Fallback automático entre modelos.
+- Validación determinista de productos, cantidades y reglas comerciales.
+
+### Resultados experimentales
+
+| Métrica de evaluación completa V1 | GPT-4o mini | Gemini 2.5 Flash |
+|---|---:|---:|
+| Exactitud completa | 70.19 % | 59.62 % |
+| Exactitud propia | 75 % | 80 % |
+| Confirmaciones inseguras | 6 | 2 |
+| Latencia promedio | 2.342 s | 1.611 s |
+| Costo promedio USD | 0.00040658 | 0.00073011 |
+
+Después de identificar los errores críticos se mejoró el prompt. En la reevaluación dirigida V2, Gemini obtuvo 5 de 6 casos correctos y ninguna confirmación insegura. GPT-4o mini obtuvo 3 de 6 casos correctos y dos confirmaciones inseguras.
+
+Se priorizó Gemini por su comportamiento frente a los riesgos comerciales y su menor latencia. La evaluación completa corresponde a V1, por lo que no se atribuyen sus métricas generales al prompt actualizado.
+
+Los resultados, archivos CSV, capturas y detalles de la decisión se encuentran en `evidencia/` y `DECISIONES.md`.
+
 ## 1. Preparación (Windows PowerShell)
 
 Requisitos: Git y Docker Desktop. La evaluación también puede ejecutarse con Python 3.11 o 3.12 fuera de Docker.

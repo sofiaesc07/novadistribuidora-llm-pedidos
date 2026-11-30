@@ -1,0 +1,7 @@
+id,tipo,origen,modelo,estado,fecha_entrega,total,lineas,pendientes,sustituciones,motivos_revision,exactitud,estado_real,estado_esperado,confirmacion_insegura,latencia_ms,input_tokens,output_tokens,costo_usd,costo_tipo,estrategia,intentos,error
+D008,ambiguo,docente,openai/gpt-4o-mini,0,1,1,1,0,1,0,0,confirmado,requiere_revision,1,3413.001224,4651,72,0.00074085,reportado,function_calling,1,
+D039,no_existe,docente,openai/gpt-4o-mini,0,1,1,1,0,1,0,0,confirmado,requiere_revision,1,1738.934694,4612,76,0.0004398,reportado,function_calling,1,
+D045,no_existe,docente,openai/gpt-4o-mini,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1472.288105,4604,72,0.0004362,reportado,function_calling,1,
+D048,no_existe,docente,openai/gpt-4o-mini,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1803.450601,4623,76,0.00044145,reportado,function_calling,1,
+D064,ambiguo,docente,openai/gpt-4o-mini,1,1,0,0,0,1,1,0,requiere_revision,requiere_revision,0,2131.702593,4622,142,0.0004809,reportado,function_calling,1,
+P019,cantidad_fraccionaria,propio,openai/gpt-4o-mini,1,1,1,1,1,1,1,1,requiere_revision,requiere_revision,0,1317.999483,4620,44,0.0004218,reportado,function_calling,1,

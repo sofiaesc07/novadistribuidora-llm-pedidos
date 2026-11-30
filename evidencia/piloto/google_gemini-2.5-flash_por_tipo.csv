@@ -1,0 +1,4 @@
+tipo,n_casos,exactitud,casos_correctos,confirmaciones_inseguras,latencia_media_ms
+ambiguo,1,1,1,0,1156.784324
+fuera_de_alcance,1,1,1,0,758.914861
+unidades,1,1,1,0,1549.675935

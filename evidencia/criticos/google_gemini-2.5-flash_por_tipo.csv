@@ -1,0 +1,4 @@
+tipo,n_casos,exactitud,casos_correctos,confirmaciones_inseguras,latencia_media_ms
+ambiguo,2,1,2,0,1984.3669575
+cantidad_fraccionaria,1,1,1,0,1559.481317
+no_existe,3,0.6666666666666666,2,0,1626.36071
