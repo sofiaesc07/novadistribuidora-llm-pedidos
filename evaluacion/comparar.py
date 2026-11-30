@@ -209,6 +209,7 @@ def main():
 
     parser.add_argument('--limit', type=int)
     parser.add_argument('--commit', required=True)
+    parser.add_argument('--ids', nargs='+')
 
     args = parser.parse_args()
 
@@ -235,12 +236,31 @@ def main():
 
     if args.limit is not None:
         cases = cases[:args.limit]
+    if args.ids:
+        solicitados = set(args.ids)
+
+        cases = [
+            (c, origen)
+            for c, origen in cases
+            if c['id'] in solicitados
+        ]
+
+        encontrados = {
+            c['id'] for c, _ in cases
+        }
+
+        if encontrados != solicitados:
+            raise ValueError(
+                f'IDs no encontrados: {solicitados - encontrados}'
+            )
 
     if not cases:
         raise ValueError('No existen casos de evaluacion')
 
     modo = (
-        'piloto'
+        'criticos'
+        if args.ids
+        else 'piloto'
         if args.limit is not None
         else 'completa'
     )
