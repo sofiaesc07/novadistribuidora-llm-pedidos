@@ -1,0 +1,9 @@
+.git
+.env*
+datos
+ejemplos
+politicas.md
+catalogo_problemas.md
+.venv
+__pycache__
+evidencia

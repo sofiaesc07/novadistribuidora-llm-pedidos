@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+/datos/
+/ejemplos/
+/politicas.md
+/catalogo_problemas.md
+*.parquet
+__pycache__/
+.pytest_cache/
+.venv/
+mlruns/
+*.db
+*.pyc

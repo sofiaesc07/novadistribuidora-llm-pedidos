@@ -1,0 +1,19 @@
+{
+  "casos": {
+    "mensajes_dev.jsonl": 84,
+    "casos_propios.jsonl": 20
+  },
+  "errores": [],
+  "huella_datos": "1e6d25f16fde1837b0322d201923a33a95cf72e8ea6f966eaac69ebd3dc0f496",
+  "alcance": "coherencia determinista de etiquetas, no comprensión del LLM",
+  "lectura": "Decodificador auxiliar Thrift/Snappy en entorno de preparación, sin PyArrow instalado; reproducir con evaluacion.verificar_referencias y PyArrow en Docker.",
+  "pruebas_unitarias_locales": {
+    "pasaron": 18,
+    "entorno": "Python 3.13 disponible, sin MLflow ni LLM; fixtures sintéticos"
+  },
+  "casos_propios_con_intencion_manual": {
+    "pasaron": 20,
+    "total": 20,
+    "alcance": "ejecución del motor con intenciones estructuradas definidas manualmente, no inferencia de OpenRouter"
+  }
+}
