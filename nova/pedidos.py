@@ -20,7 +20,13 @@ def procesar(sol, intent, cat):
             if not hist: pendiente('producto_no_existe','pedido habitual sin historial',[])
             for r in hist: cantidades[r['sku']]+=r['cantidad']
             continue
-        candidatos=cat.resolver(a.texto,a.opciones)
+        candidatos = cat.resolver(a.texto, a.opciones)
+
+        candidatos = cat.verificar_ambiguedad(
+            a.texto,
+            candidatos,
+            sol.mensajes
+        )
         if len(candidatos)!=1:
             pendiente('producto_ambiguo' if candidatos else 'producto_no_existe',a.texto,candidatos)
             continue

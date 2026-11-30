@@ -33,6 +33,20 @@ class Catalogo:
         for alias, familia in familias.items():
             for p in productos:
                 if familia in norm(p['nombre']): self.alias[alias].add(p['sku'])
+        # Identificar nombres genericos compartidos por varios productos.
+        grupos_genericos = defaultdict(set)
+
+        for p in productos:
+            palabras = norm(p['nombre']).split()
+
+            if palabras:
+                generico = palabras[0]
+                grupos_genericos[generico].add(p['sku'])
+
+        for generico, skus in grupos_genericos.items():
+            if len(skus) > 1:
+                self.alias[generico].update(skus)
+
         self.huella = 'sintetico'
     @classmethod
     def load(cls, path):
@@ -50,6 +64,86 @@ class Catalogo:
         exactos = {sku for alias, skus in self.alias.items() if words <= set(alias.split()) for sku in skus}
         if exactos: return sorted(exactos)
         return []
+
+    def verificar_ambiguedad(self, texto, candidatos, mensajes):
+        """Verifica si el mensaje respalda una presentación específica."""
+
+        candidatos = set(candidatos)
+
+        if len(candidatos) != 1:
+            return sorted(candidatos)
+
+        sku = next(iter(candidatos))
+        producto = self.productos.get(sku)
+
+        if not producto:
+            return []
+
+        mensaje = norm(' '.join(mensajes))
+        texto_normalizado = norm(texto)
+
+        # Buscar menciones verificables de productos y alias.
+        coincidencias = []
+
+        for alias, skus in self.alias.items():
+            if not alias or sku not in skus:
+                continue
+
+            patron = r'\b' + re.escape(alias) + r'\b'
+
+            if re.search(patron, mensaje):
+                coincidencias.append((alias, set(skus)))
+
+        if not coincidencias:
+            return self.resolver(texto, [])
+
+        # Priorizar menciones específicas sobre nombres genéricos.
+        longitud_maxima = max(
+            len(alias.split())
+            for alias, _ in coincidencias
+        )
+
+        opciones = set()
+
+        for alias, skus in coincidencias:
+            if len(alias.split()) == longitud_maxima:
+                opciones.update(skus)
+
+        opciones = opciones or candidatos
+
+        # Usar la presentación mencionada en el texto
+        # únicamente si también aparece en el mensaje original.
+        numeros = set(
+            re.findall(r'\b\d+\b', texto_normalizado)
+        )
+
+        numeros_mensaje = set(
+            re.findall(r'\b\d+\b', mensaje)
+        )
+
+        numeros &= numeros_mensaje
+
+        if len(opciones) > 1 and numeros:
+            compatibles = set()
+
+            for candidato in opciones:
+                presentacion = norm(
+                    self.productos[candidato]['presentacion']
+                )
+
+                numeros_presentacion = set(
+                    re.findall(r'\b\d+\b', presentacion)
+                )
+
+                if numeros <= numeros_presentacion:
+                    compatibles.add(candidato)
+
+            if compatibles:
+                opciones = compatibles
+
+        return sorted(opciones)
+
+    
     def resolver(self, texto, propuestos):
         """Coincidencias verificables primero; el LLM solo desambigua nombres no registrados."""
         directos = self.opciones(texto)
